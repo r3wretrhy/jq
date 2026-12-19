@@ -760,4 +760,25 @@ static void jv_test(void) {
     //jv_dump(jv_copy(o2), 0); printf("\n");
     jv_free(o2);
   }
+
+  /// Invalid value dumping should not leak the error message
+  {
+    jv msg = jv_string("dump error");
+    jv inv = jv_invalid_with_msg(jv_copy(msg));
+    assert(jv_get_refcnt(msg) == 2);
+    jv dumped = jv_dump_string(inv, JV_PRINT_INVALID);
+    assert(strcmp(jv_string_value(dumped), "<invalid:\"dump error\">") == 0);
+    jv_free(dumped);
+    assert(jv_get_refcnt(msg) == 1);
+    jv_free(msg);
+
+    jv obj = jv_object_set(jv_object(), jv_string("k"), jv_string("v"));
+    jv inv_obj = jv_invalid_with_msg(jv_copy(obj));
+    assert(jv_get_refcnt(obj) == 2);
+    dumped = jv_dump_string(inv_obj, JV_PRINT_INVALID);
+    assert(strcmp(jv_string_value(dumped), "<invalid>") == 0);
+    jv_free(dumped);
+    assert(jv_get_refcnt(obj) == 1);
+    jv_free(obj);
+  }
 }
