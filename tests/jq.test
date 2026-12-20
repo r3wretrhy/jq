@@ -2239,6 +2239,10 @@ import "a" as foo; import "b" as bar; def fooa: foo::a; [fooa, bar::a, bar::b, f
 null
 ["a","b","c","a"]
 
+import "a" as foo {optional: "yes"}; foo::a
+null
+"a"
+
 import "c" as foo; [foo::a, foo::c]
 null
 [0,"acmehbah"]
