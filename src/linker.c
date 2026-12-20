@@ -264,14 +264,14 @@ static int process_dependencies(jq_state *jq, jv jq_origin, jv lib_origin, block
     jv dep = jv_array_get(jv_copy(deps), i);
 
     const char *as_str = NULL;
-    int is_data = jv_get_kind(jv_object_get(jv_copy(dep), jv_string("is_data"))) == JV_KIND_TRUE;
-    int raw = 0;
-    jv v = jv_object_get(jv_copy(dep), jv_string("raw"));
-    if (jv_get_kind(v) == JV_KIND_TRUE)
-      raw = 1;
-    int optional = 0;
-    if (jv_get_kind(jv_object_get(jv_copy(dep), jv_string("optional"))) == JV_KIND_TRUE)
-      optional = 1;
+    jv v = jv_object_get(jv_copy(dep), jv_string("is_data"));
+    int is_data = jv_get_kind(v) == JV_KIND_TRUE;
+    jv_free(v);
+    v = jv_object_get(jv_copy(dep), jv_string("raw"));
+    int raw = jv_get_kind(v) == JV_KIND_TRUE;
+    jv_free(v);
+    v = jv_object_get(jv_copy(dep), jv_string("optional"));
+    int optional = jv_get_kind(v) == JV_KIND_TRUE;
     jv_free(v);
     jv relpath = validate_relpath(jv_object_get(jv_copy(dep), jv_string("relpath")));
     jv as = jv_object_get(jv_copy(dep), jv_string("as"));
